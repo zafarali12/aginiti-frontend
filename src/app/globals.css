@@ -1,0 +1,85 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.1);
+}
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(90deg, #c084fc, #9333ea);
+}
+
+/* nextjs-portal {
+  display: none !important;
+} */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f0f17;
+    --foreground: #e2e8f0;
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0f0f17;
+  color: #e2e8f0;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.risk-high { border-left: 4px solid #ef4444; }
+.risk-medium { border-left: 4px solid #f59e0b; }
+.risk-low { border-left: 4px solid #10b981; }
+.risk-warning { border-left: 4px solid #6366f1; }
+
+.owasp-marker {
+  position: relative;
+}
+
+/* Removed OWASP marker pseudo-element dots - now using inline JSX dots with proper colors */
+
+.file-path {
+  color: #a5b4fc;
+}
+
+.line-number {
+  color: #f472b6;
+}
+
+.tab-active {
+  border-bottom: 2px solid #7c3aed;
+  color: white;
+}
+
+.code-block {
+  position: relative;
+}
+
+.code-block:hover .copy-btn {
+  opacity: 1;
+}
+
+.copy-btn {
+  opacity: 0;
+  transition: opacity 0.2s;
+}

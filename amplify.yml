@@ -1,0 +1,28 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Clean install including dev dependencies (essential for Tailwind)
+        - npm ci --include=dev
+        # Verify critical dependencies are installed
+        - npm list tailwindcss
+        - npm list postcss
+        - npm list autoprefixer
+        # Clear any previous build cache
+        - rm -rf .next
+    build:
+      commands:
+        # Build the Next.js application
+        - npm run build
+  artifacts:
+    # Deploy the entire built Next.js application
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      # Cache dependencies for faster builds
+      - node_modules/**/*
+      # Cache Next.js build files
+      - .next/cache/**/*
